@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Panel - Riccione</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../assets/LOGO-RICCIONE-PIZZERÍA.png">
+</head>
+<body class="login-body">
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <a href="../index.html">
+            <img src="../assets/logo-principal.png" alt="Riccione" class="login-logo">
+        </a>
+        <h1 class="login-title">Panel de Gestión</h1>
+        <p class="login-subtitle">Ingresá con tu usuario para administrar tu local</p>
+
+        <form id="loginForm" class="login-form">
+            <div class="form-group">
+                <label for="usuario"><i class="fa-solid fa-user"></i> Usuario</label>
+                <input type="text" id="usuario" placeholder="Tu usuario" required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="password"><i class="fa-solid fa-lock"></i> Contraseña</label>
+                <input type="password" id="password" placeholder="Tu contraseña" required autocomplete="current-password">
+            </div>
+
+            <p id="login-error" class="login-error" style="display:none;">
+                <i class="fa-solid fa-circle-exclamation"></i> Usuario o contraseña incorrectos.
+            </p>
+
+            <button type="submit" id="btn-login" class="btn-login">
+                <span id="btn-texto">INGRESAR</span>
+                <span id="btn-cargando" style="display:none;"><i class="fa-solid fa-spinner fa-spin"></i> Verificando...</span>
+            </button>
+        </form>
+
+        <a href="../index.html" class="login-back">
+            <i class="fa-solid fa-arrow-left"></i> Volver al sitio
+        </a>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabaseClient.js"></script>
+<script>
+    // Si ya está logueado, redirigir directo
+    if (localStorage.getItem('restaurante_id')) {
+        window.location.href = 'gestion.html';
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const usuario = document.getElementById('usuario').value.trim();
+        const password = document.getElementById('password').value;
+        const errorEl = document.getElementById('login-error');
+        const btnTexto = document.getElementById('btn-texto');
+        const btnCargando = document.getElementById('btn-cargando');
+
+        errorEl.style.display = 'none';
+        btnTexto.style.display = 'none';
+        btnCargando.style.display = 'inline';
+
+        // Query 1: validar credenciales
+        const { data: usuario_data, error: err1 } = await window.supabaseClient
+            .from('usuarios')
+            .select('id, usuario, restaurante_id')
+            .eq('usuario', usuario)
+            .eq('password', password)
+            .maybeSingle();
+
+        btnTexto.style.display = 'inline';
+        btnCargando.style.display = 'none';
+
+        if (err1 || !usuario_data) {
+            console.error('Error login:', err1);
+            errorEl.style.display = 'block';
+            return;
+        }
+
+        // Query 2: obtener nombre del restaurante
+        const { data: rest_data } = await window.supabaseClient
+            .from('restaurantes')
+            .select('nombre')
+            .eq('id', usuario_data.restaurante_id)
+            .single();
+
+        localStorage.setItem('restaurante_id', usuario_data.restaurante_id);
+        localStorage.setItem('restaurante_nombre', rest_data?.nombre || '');
+        localStorage.setItem('usuario_logueado', usuario_data.usuario);
+
+        window.location.href = 'gestion.html';
+    });
+</script>
+</body>
+</html>

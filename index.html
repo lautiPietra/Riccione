@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riccione - Experiencia Gastronómica</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="frontend/js/supabaseClient.js"></script>
+
+    <link rel="stylesheet" href="frontend/css/style.css">
+    <link rel="icon" href="frontend/assets/LOGO-RICCIONE-PIZZERÍA.png">
+</head>
+<body>
+
+<!-- Barra de progreso de scroll -->
+<div id="scroll-progress"></div>
+
+<!-- Barra superior -->
+<div class="top-bar">
+    <div class="container top-bar-inner">
+        <span><i class="fa-solid fa-location-dot"></i> Córdoba, Argentina</span>
+        <span class="top-bar-sep">|</span>
+        <span><i class="fa-solid fa-clock"></i> Lun – Dom &nbsp;·&nbsp; 12:00 – 15:00 y 20:00 – 00:00</span>
+        <span class="top-bar-sep">|</span>
+        <span><i class="fa-brands fa-instagram"></i> @riccioneok</span>
+    </div>
+</div>
+
+<header class="navbar">
+    <div class="container nav-container">
+        <img src="frontend/assets/logo-principal.png" alt="Riccione Logo" class="nav-logo">
+
+        <button class="hamburger" id="hamburger" aria-label="Menú">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="#historia" onclick="cerrarMenu()">Nosotros</a></li>
+            <li><a href="#locales" onclick="cerrarMenu()">Locales</a></li>
+            <li><a href="#contacto" onclick="cerrarMenu()">Contacto</a></li>
+            <li>
+                <a href="https://wa.me/3518688351" target="_blank" class="btn-nav-reservar">
+                    <i class="fa-brands fa-whatsapp"></i> Reservar
+                </a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero-carousel">
+        <div class="slide active">
+            <img src="frontend/assets/lomito-princip.png" alt="Lomito Riccione">
+            <div class="slide-content">
+                <h2>Sabor y Tradición</h2>
+                <p class="slide-subtitle">Desde 1999, la gastronomía cordobesa de excelencia.</p>
+                <a href="#locales" class="btn-hero">Explorar locales</a>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="frontend/assets/carne.png" alt="Parrilla">
+            <div class="slide-content">
+                <h2>La Mejor Carne</h2>
+                <p class="slide-subtitle">Cortes seleccionados, punto perfecto, sabor inigualable.</p>
+                <a href="frontend/pages/parrilla.html" class="btn-hero">Ver Parrilla</a>
+            </div>
+        </div>
+        <div class="slide">
+            <img src="frontend/assets/milanesa.png" alt="Gourmet">
+            <div class="slide-content">
+                <h2>Pasión Gourmet</h2>
+                <p class="slide-subtitle">Ingredientes frescos, recetas con alma y dedicación.</p>
+                <a href="frontend/pages/restaurante.html" class="btn-hero">Ver Restaurante</a>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- HISTORIA -->
+    <section id="historia" class="section-padding white-bg slide-up">
+        <div class="container text-center">
+            <h2 class="elegant-title">Nuestra Historia</h2>
+            <div class="divider"></div>
+            <p class="since">DESDE 1999</p>
+            <p class="p-main">
+                Riccione nació con la pasión por la buena comida. A lo largo de los años,
+                nos expandimos para ofrecer los mejores sabores en cada especialidad,
+                manteniendo siempre la calidad y el calor familiar en cada uno de nuestros platos.
+            </p>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section-stats slide-up">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="27">0</span>
+                    <span class="stat-suffix">+</span>
+                    <span class="stat-label">Años de trayectoria</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="4">0</span>
+                    <span class="stat-suffix"></span>
+                    <span class="stat-label">Locales en Córdoba</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="1999">0</span>
+                    <span class="stat-suffix"></span>
+                    <span class="stat-label">Año de fundación</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VIDEO -->
+    <section class="section-padding" style="background-color: #0a0a0a;">
+        <div class="container text-center">
+            <h2 class="elegant-title" style="color: white;">
+                Nuestra <span style="color: var(--red-riccione);">Esencia</span>
+            </h2>
+            <div class="divider"></div>
+
+            <div class="video-grid-index">
+                <div class="video-card">
+                    <video muted loop autoplay playsinline>
+                        <source src="frontend/assets/WhatsApp Video 2026-03-17 at 11.32.09.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-info">
+                        <h3>Pasión por el detalle</h3>
+                    </div>
+                </div>
+                <div class="video-card">
+                    <video muted loop autoplay playsinline>
+                        <source src="frontend/assets/WhatsApp Video 2026-03-17 at 11.36.39.mp4" type="video/mp4">
+                    </video>
+                    <div class="video-info">
+                        <h3>Calidad en cada plato</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FRASE DESTACADA -->
+    <section class="section-quote slide-up">
+        <div class="container text-center">
+            <div class="quote-mark">"</div>
+            <blockquote class="restaurant-quote">
+                La buena mesa es el arte de convertir ingredientes en recuerdos.
+            </blockquote>
+            <cite class="quote-cite">— Riccione, desde 1999</cite>
+        </div>
+    </section>
+
+    <!-- LOCALES -->
+    <section id="locales" class="section-padding slide-up" style="background: #f9f9f9;">
+        <div class="container text-center">
+            <h2 class="elegant-title">Elegí tu experiencia</h2>
+            <p class="p-main" style="margin-top: 15px;">Cuatro propuestas únicas, un solo compromiso: la excelencia.</p>
+
+            <div class="locales-grid">
+
+                <div class="local-card-mini">
+                    <img src="frontend/assets/ricc-restaurant.png" alt="Restaurante">
+                    <div class="card-overlay">
+                        <h3>Restaurante</h3>
+                        <p class="card-desc">Platos de autor y menú del día</p>
+                        <a href="frontend/pages/restaurante.html" class="btn-mini">Ver Menú</a>
+                    </div>
+                </div>
+
+                <div class="local-card-mini">
+                    <img src="frontend/assets/parrilla.jpg" alt="Parrilla">
+                    <div class="card-overlay">
+                        <h3>Parrilla</h3>
+                        <p class="card-desc">Los mejores cortes argentinos</p>
+                        <a href="frontend/pages/parrilla.html" class="btn-mini">Ver Menú</a>
+                    </div>
+                </div>
+
+                <div class="local-card-mini">
+                    <img src="frontend/assets/riccione-burger.webp" alt="Hamburguesería">
+                    <div class="card-overlay">
+                        <h3>Hamburguesería</h3>
+                        <p class="card-desc">Burgers artesanales y tragos</p>
+                        <a href="frontend/pages/hamburgueseria.html" class="btn-mini">Ver Menú</a>
+                    </div>
+                </div>
+
+                <div class="local-card-mini">
+                    <img src="frontend/assets/sangucheria.jpg" alt="Sandwicheria">
+                    <div class="card-overlay">
+                        <h3>Sandwicheria</h3>
+                        <p class="card-desc">Sánguches de miga y pebetes</p>
+                        <a href="frontend/pages/sangucheria.html" class="btn-mini">Ver Menú</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer id="contacto">
+    <div class="container text-center">
+        <img src="frontend/assets/logo-principal.png" alt="Riccione" class="footer-logo">
+
+        <div class="socials-wrapper">
+            <h3 class="footer-subtitle">Nuestras Redes Sociales</h3>
+            <div class="socials">
+                <a href="https://www.instagram.com/riccioneok/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/riccionee" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://wa.me/3518688351" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+
+        <a href="https://wa.me/3518688351" class="btn-wsp">
+            <i class="fa-brands fa-whatsapp"></i> RESERVAS POR WHATSAPP
+        </a>
+
+        <p class="copy">© 2026 Riccione. Todos los derechos reservados.</p>
+    </div>
+</footer>
+
+<!-- Acceso administración -->
+<a href="frontend/pages/login.html" class="btn-admin-acceso" title="Acceso administración">
+    <i class="fa-solid fa-lock"></i>
+</a>
+
+<!-- Botón flotante WhatsApp -->
+<a href="https://wa.me/3518688351" target="_blank" class="fab-wsp" title="Reservar por WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+</a>
+
+<!-- Botón volver arriba -->
+<button id="btn-top" class="btn-back-top" onclick="scrollToTop()" title="Volver arriba">
+    <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script src="frontend/js/app.js"></script>
+
+</body>
+</html>

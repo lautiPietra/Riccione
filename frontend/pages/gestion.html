@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Gestión - Riccione</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../assets/LOGO-RICCIONE-PIZZERÍA.png">
+</head>
+<body style="background-color: #f5f5f5;">
+
+<header class="navbar">
+    <div class="container nav-container">
+        <a href="../../index.html">
+            <img src="../assets/logo-principal.png" alt="Riccione Logo" class="nav-logo">
+        </a>
+        <ul class="nav-links">
+            <li style="color: #aaa; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;">Panel de Control</li>
+            <li>
+                <a href="#" onclick="cerrarSesion()" class="btn-wsp"
+                   style="padding: 9px 18px; background: #333; font-size: 0.8rem; margin-bottom: 0;">
+                    <i class="fa-solid fa-right-from-bracket"></i> Salir
+                </a>
+            </li>
+        </ul>
+    </div>
+</header>
+
+<main class="container" style="padding: 40px 0 80px;">
+
+    <!-- Header de bienvenida -->
+    <div class="admin-header-info">
+        <div>
+            <h2>Hola, <span id="nombre-usuario" style="color: var(--red-riccione);"></span></h2>
+            <p>Estás gestionando: <span id="nombre-restaurante"></span></p>
+        </div>
+        <a href="../../index.html" style="color: #aaa; font-size: 0.85rem; text-decoration: none;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Ver sitio
+        </a>
+    </div>
+
+    <!-- FILA DE PDFs: siempre visible, se expande a 2 columnas si hay delivery -->
+    <div id="pdf-row" class="pdf-row">
+
+        <!-- PDF Carta -->
+        <div class="admin-section" id="seccion-pdf">
+            <h2><i class="fa-regular fa-file-pdf" style="color: var(--red-riccione); margin-right: 8px;"></i>Carta Completa</h2>
+            <p class="section-desc">Subí el PDF para actualizar la carta que ven los clientes. El archivo nuevo reemplaza automáticamente al anterior.</p>
+
+            <div class="pdf-upload-area">
+                <i class="fa-regular fa-file-pdf pdf-icon"></i>
+
+                <div id="pdf-actual-info" class="pdf-actual" style="display:none;">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>Carta actual: <a id="pdf-link" href="#" target="_blank">Ver PDF vigente</a></span>
+                </div>
+
+                <div style="width: 100%;">
+                    <input type="file" id="pdfInput" accept=".pdf" class="custom-file-input">
+                </div>
+
+                <button onclick="subirPDF()" class="btn-subir-pdf" id="btn-subir">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> SUBIR Y REEMPLAZAR CARTA
+                </button>
+
+                <p id="pdf-msg" style="font-size:0.85rem; color:#888; display:none;"></p>
+            </div>
+        </div>
+
+        <!-- PDF Delivery (solo restaurante, oculto por defecto) -->
+        <div class="admin-section" id="seccion-pdf-delivery" style="display:none;">
+            <h2><i class="fa-solid fa-motorcycle" style="color: var(--red-riccione); margin-right: 8px;"></i>Carta Delivery</h2>
+            <p class="section-desc">Subí el PDF de delivery para que los clientes puedan verlo. Reemplaza automáticamente al anterior.</p>
+
+            <div class="pdf-upload-area">
+                <i class="fa-solid fa-motorcycle pdf-icon"></i>
+
+                <div id="pdf-delivery-actual-info" class="pdf-actual" style="display:none;">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <span>Delivery actual: <a id="pdf-delivery-link" href="#" target="_blank">Ver PDF vigente</a></span>
+                </div>
+
+                <div style="width: 100%;">
+                    <input type="file" id="pdfDeliveryInput" accept=".pdf" class="custom-file-input">
+                </div>
+
+                <button onclick="subirPDFDelivery()" class="btn-subir-pdf" id="btn-subir-delivery">
+                    <i class="fa-solid fa-cloud-arrow-up"></i> SUBIR Y REEMPLAZAR DELIVERY
+                </button>
+
+                <p id="pdf-delivery-msg" style="font-size:0.85rem; color:#888; display:none;"></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MENÚ DEL DÍA: ancho completo, solo restaurante -->
+    <div class="admin-section" id="seccion-menu-dia" style="display:none; margin-top: 30px;">
+        <h2><i class="fa-solid fa-utensils" style="color: var(--red-riccione); margin-right: 8px;"></i>Sugerencias del Día</h2>
+        <p class="section-desc">Administrá las sugerencias que aparecen en la página del restaurante. Podés activar, editar o eliminar cada una.</p>
+
+        <!-- Lista dinámica -->
+        <div id="lista-menus" class="menu-list">
+            <div class="menu-vacio">
+                <i class="fa-solid fa-spinner fa-spin"></i>
+                Cargando...
+            </div>
+        </div>
+
+        <!-- Formulario agregar / editar -->
+        <div class="form-sugerencia">
+            <h3 id="form-titulo"><i class="fa-solid fa-plus" style="color: var(--red-riccione); margin-right: 6px;"></i>Nueva Sugerencia</h3>
+
+            <input type="hidden" id="editando-id">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="entrada">Entrada</label>
+                    <input type="text" id="entrada" placeholder="Ej: Sopa del chef">
+                </div>
+                <div class="form-group">
+                    <label for="plato">Plato Principal *</label>
+                    <input type="text" id="plato" placeholder="Ej: Lomo a la pimienta" required>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="postre">Postre</label>
+                    <input type="text" id="postre" placeholder="Ej: Flan casero (o vacío si no incluye)">
+                </div>
+                <div class="form-group">
+                    <label for="precio">Precio ($) *</label>
+                    <input type="number" id="precio" placeholder="Ej: 15000" required>
+                </div>
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" id="disponible" checked>
+                <label for="disponible">Disponible hoy (visible para los clientes)</label>
+            </div>
+
+            <div class="form-btns">
+                <button onclick="guardarMenu()" class="btn-guardar" id="btn-guardar">
+                    <i class="fa-solid fa-floppy-disk"></i> AGREGAR SUGERENCIA
+                </button>
+                <button onclick="cancelarEdicion()" class="btn-cancelar-form" id="btn-cancelar" style="display:none;">
+                    Cancelar
+                </button>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer style="background: var(--black); padding: 30px 0; border-top: 3px solid var(--red-riccione);">
+    <div class="container text-center">
+        <p class="copy" style="padding-top: 0; border-top: none; color: #555;">
+            © 2026 Riccione — Panel de Gestión
+        </p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/supabaseClient.js"></script>
+<script src="../js/gestion.js"></script>
+</body>
+</html>

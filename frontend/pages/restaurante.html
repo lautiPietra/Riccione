@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante Principal - Riccione</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabaseClient.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../assets/LOGO-RICCIONE-PIZZERÍA.png">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../../index.html">
+                <img src="../assets/logo-principal.png" alt="Riccione Logo" class="nav-logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Inicio</a></li>
+                <li><a href="#menu-dia">Menú del Día</a></li>
+                <li><a href="#menu-completo">Carta</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-carousel">
+            <div class="slide active">
+                <img src="../assets/lomitocampeon.jpeg" alt="Plato Gourmet">
+                <div class="slide-content">
+                    <h2>Especialidades</h2>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="../assets/locro.jpeg" alt="Pasta">
+                <div class="slide-content">
+                    <h2>Sabor Artesanal</h2>
+                </div>
+            </div>
+        </section>
+
+        <!-- MENÚ DEL DÍA (cargado desde Supabase) -->
+        <section id="menu-dia" class="section-padding section-menu-dia slide-up">
+            <div class="container text-center">
+                <h2 class="elegant-title">Sugerencia del Día</h2>
+                <div class="divider"></div>
+
+                <!-- Contenedor dinámico -->
+                <div id="sugerencias-container">
+                    <div class="sin-sugerencias">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        Cargando sugerencias...
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CARTAS PDF (desde Supabase Storage) -->
+        <section id="menu-completo" class="section-padding section-mantel slide-up">
+            <div class="container text-center">
+                <div class="mantel-content-box">
+                    <h2 class="elegant-title" style="color: var(--black);">Nuestras Cartas</h2>
+                    <p class="p-main" style="color: var(--black); margin-bottom: 30px;">Explorá toda nuestra variedad de platos en formato digital.</p>
+
+                    <div class="pdf-btns-wrapper">
+                        <div id="btn-pdf-container">
+                            <span style="color: #aaa; font-size: 0.9rem;">
+                                <i class="fa-solid fa-spinner fa-spin"></i> Cargando...
+                            </span>
+                        </div>
+                        <div id="btn-pdf-delivery-container"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ubicacion" class="section-padding white-bg slide-up">
+            <div class="container text-center">
+                <h2 class="elegant-title">Ubicación</h2>
+                <div class="divider"></div>
+                <p class="since" style="letter-spacing: 2px; margin-bottom: 20px;">Roberto Cayol 3201, Poeta Lugones, Córdoba</p>
+                <div class="map-container">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3406.935324775465!2d-64.215104!3d-31.3607639!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9432991699663db5%3A0x8751350d7eb222cc!2sRiccione%20Resto!5e0!3m2!1ses!2sar!4v1773762610268!5m2!1ses!2sar"
+                        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <div class="container text-center">
+            <div class="socials-wrapper">
+                <h3 class="footer-subtitle">Nuestras Redes Sociales</h3>
+                <div class="socials">
+                    <a href="https://www.instagram.com/riccioneok/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/riccionee" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://wa.me/3518688351"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <a href="https://wa.me/3518688351" class="btn-wsp">RESERVAR MESA</a>
+            <p class="copy">© 2026 Riccione. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script>
+    // Nombre del restaurante en la tabla "restaurantes" de Supabase.
+    // Debe coincidir exactamente (case sensitive) con el valor en la BD.
+    const RESTAURANT_NOMBRE = 'Restaurante';
+
+    async function cargarDatosRestaurante() {
+        // 1. Obtener el id del restaurante por nombre
+        const { data: rest, error: errRest } = await window.supabaseClient
+            .from('restaurantes')
+            .select('id')
+            .eq('nombre', RESTAURANT_NOMBRE)
+            .single();
+
+        if (errRest || !rest) {
+            mostrarSinSugerencias();
+            mostrarSinPDF();
+            return;
+        }
+
+        const restId = rest.id;
+
+        // 2. Cargar sugerencias y PDF en paralelo
+        const [sugerenciasResult, pdfResult] = await Promise.all([
+            cargarSugerencias(restId),
+            cargarPDF(restId)
+        ]);
+    }
+
+    async function cargarSugerencias(restId) {
+        const { data, error } = await window.supabaseClient
+            .from('menu_del_dia')
+            .select('*')
+            .eq('restaurante_id', restId)
+            .eq('disponible', true)
+            .order('id', { ascending: false });
+
+        const container = document.getElementById('sugerencias-container');
+
+        if (error || !data || data.length === 0) {
+            mostrarSinSugerencias();
+            return;
+        }
+
+        if (data.length === 1) {
+            // Una sola sugerencia: card centrada grande
+            container.innerHTML = renderCardSugerencia(data[0], true);
+        } else {
+            // Múltiples: grid de cards
+            container.innerHTML = `
+                <div class="sugerencias-grid">
+                    ${data.map(item => renderCardSugerencia(item, false)).join('')}
+                </div>`;
+        }
+    }
+
+    function renderCardSugerencia(item, grande) {
+        const extras = [];
+        if (item.entrada) extras.push('<i class="fa-solid fa-leaf"></i> ' + escaparHtml(item.entrada));
+        if (item.postre) extras.push('<i class="fa-solid fa-cookie"></i> ' + escaparHtml(item.postre));
+
+        const maxWidth = grande ? 'max-width: 650px; margin: 40px auto;' : '';
+
+        return `
+            <div class="daily-menu-card premium-border" style="position:relative; ${maxWidth}">
+                <span class="card-tag">Recomendado</span>
+                <h3 class="plate-name">${escaparHtml(item.plato_principal)}</h3>
+                <p class="plate-details">
+                    ${extras.length > 0 ? extras.join(' &nbsp;&bull;&nbsp; ') : 'Plato principal del día'}
+                </p>
+                <div class="plate-price">$${Number(item.precio).toLocaleString('es-AR')}</div>
+            </div>`;
+    }
+
+    async function cargarPDF(restId) {
+        const pdfUrl = window.supabaseClient.storage
+            .from('menus')
+            .getPublicUrl(`${restId}.pdf`).data.publicUrl;
+
+        const pdfDeliveryUrl = window.supabaseClient.storage
+            .from('menus')
+            .getPublicUrl(`${restId}-delivery.pdf`).data.publicUrl;
+
+        const [resMenu, resDelivery] = await Promise.all([
+            fetch(pdfUrl, { method: 'HEAD' }).catch(() => null),
+            fetch(pdfDeliveryUrl, { method: 'HEAD' }).catch(() => null)
+        ]);
+
+        const container = document.getElementById('btn-pdf-container');
+        const containerDelivery = document.getElementById('btn-pdf-delivery-container');
+
+        container.innerHTML = resMenu?.ok
+            ? `<a href="${pdfUrl}?v=${Date.now()}" target="_blank" class="btn-mini btn-pdf-mantel">
+                   <i class="fa-regular fa-file-pdf"></i> VER CARTA
+               </a>`
+            : '';
+
+        containerDelivery.innerHTML = resDelivery?.ok
+            ? `<a href="${pdfDeliveryUrl}?v=${Date.now()}" target="_blank" class="btn-mini btn-pdf-mantel" style="background-color: var(--red-riccione); border-color: var(--red-riccione);">
+                   <i class="fa-solid fa-motorcycle"></i> VER CARTA DELIVERY
+               </a>`
+            : '';
+
+        if (!resMenu?.ok && !resDelivery?.ok) mostrarSinPDF();
+    }
+
+    function mostrarSinSugerencias() {
+        document.getElementById('sugerencias-container').innerHTML = `
+            <div class="sin-sugerencias">
+                <i class="fa-solid fa-bowl-food"></i>
+                No hay sugerencias disponibles hoy. ¡Pasá a vernos!
+            </div>`;
+    }
+
+    function mostrarSinPDF() {
+        document.getElementById('btn-pdf-container').innerHTML = `
+            <span style="color: #aaa; font-size: 0.9rem;">Carta no disponible en este momento.</span>`;
+    }
+
+    function escaparHtml(str) {
+        if (!str) return '';
+        return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    cargarDatosRestaurante();
+    </script>
+</body>
+</html>

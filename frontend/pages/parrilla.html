@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riccione Parrilla - Tradición Argentina</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabaseClient.js"></script>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="icon" href="../assets/LOGO-RICCIONE-SANDWICHERIA.png">
+
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="../../index.html">
+                <img src="../assets/logo-principal.png" alt="Riccione Logo" class="nav-logo">
+            </a>
+            <ul class="nav-links">
+                <li><a href="../../index.html">Inicio</a></li>
+                <li><a href="#especialidades">Nuestros Cortes</a></li>
+                <li><a href="#menu-completo">La Carta</a></li>
+                <li><a href="#ubicacion">Ubicación</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-carousel">
+            <div class="slide active">
+                <img src="../assets/WhatsApp Image 2026-03-17 at 12.52.07.jpeg" alt="Asado Argentino">
+                <div class="slide-content">
+                    <h2 class="elegant-title" style="color: white;">Parrilla Tradicional</h2>
+                </div>
+            </div>
+            <div class="slide">
+                <img src="../assets/WhatsApp Image 2026-03-17 at 12.52.07 (1).jpeg" alt="Parrillada">
+                <div class="slide-content">
+                    <h2 class="elegant-title" style="color: white;">Sabor a lo Nuestro</h2>
+                </div>
+            </div>
+        </section>
+
+        <section id="especialidades" class="section-padding white-bg slide-up">
+            <div class="container text-center">
+                <h2 class="elegant-title">Bienvenido a nuestra Parrilla</h2>
+                <div class="divider"></div>
+                <p class="p-main">Acá el fuego nunca se apaga. Te esperamos con los mejores cortes, porciones generosas y ese ambiente familiar que nos caracteriza desde siempre.</p>
+                
+                <div class="argentina-grid">
+                    <div class="arg-item">
+                        <i class="fa-solid fa-utensils"></i>
+                        <h3>Punto Justo</h3>
+                        <p>Sacamos la carne como a vos te gusta: jugosa, a punto o bien cocida.</p>
+                    </div>
+                    <div class="arg-item">
+                        <i class="fa-solid fa-users"></i>
+                        <h3>Para Compartir</h3>
+                        <p>Nuestras parrilladas son abundantes, ideales para venir con amigos o la familia.</p>
+                    </div>
+                    <div class="arg-item">
+                        <i class="fa-solid fa-wine-bottle"></i>
+                        <h3>Vinitos y Sifón</h3>
+                        <p>El maridaje clásico que no puede faltar en una mesa argentina.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="menu-completo" class="section-padding menu-parrilla-black slide-up">
+    <div class="container text-center">
+        <h2 class="elegant-title" style="color: var(--white);">La Carta de la Parrilla</h2>
+        <p class="p-main" style="color: var(--white); opacity: 0.8; margin-bottom: 40px;">
+            Nuestros cortes seleccionados, achuras clásicas y guarniciones caseras.
+        </p>
+        
+        <div id="btn-pdf-container">
+            <span style="color: rgba(255,255,255,0.4); font-size: 0.9rem;">
+                <i class="fa-solid fa-spinner fa-spin"></i> Cargando carta...
+            </span>
+        </div>
+    </div>
+</section>
+
+        <section id="ubicacion" class="section-padding white-bg slide-up">
+            <div class="container text-center">
+                <h2 class="elegant-title">Ubicación</h2>
+                <p class="since" style="letter-spacing: 2px; margin-bottom: 20px;">Azor Grimaut 3018 Local 1, X5008 Córdoba</p>
+
+                <div class="divider"></div>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6813.968861977212!2d-64.22058935627159!3d-31.359408847152114!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x943299226e36f4fd%3A0xa19d959ebe88e97e!2sLa%20Parrilla%20Riccione!5e0!3m2!1ses!2sar!4v1773693911186!5m2!1ses!2sar" 
+                        width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contacto">
+        <div class="container text-center">
+            <div class="socials-wrapper">
+                <h3 class="footer-subtitle">Nuestras Redes</h3>
+                <div class="socials">
+                    <a href="https://www.instagram.com/laparrillariccione/"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://www.facebook.com/riccionee"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://wa.me/3518168350"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <a href="https://wa.me/3518168350" class="btn-wsp">PEDIR POR WHATSAPP</a>
+            <p class="copy">© 2026 Riccione Parrilla. Tradición de Córdoba.</p>
+        </div>
+    </footer>
+
+    <script src="../js/app.js"></script>
+    <script>
+    // Nombre exacto del restaurante en la tabla "restaurantes" de Supabase
+    const RESTAURANT_NOMBRE = 'Parrilla';
+
+    async function cargarPDF() {
+        const { data: rest } = await window.supabaseClient
+            .from('restaurantes')
+            .select('id')
+            .eq('nombre', RESTAURANT_NOMBRE)
+            .single();
+
+        const container = document.getElementById('btn-pdf-container');
+        if (!rest) { container.innerHTML = ''; return; }
+
+        const pdfUrl = window.supabaseClient.storage
+            .from('menus')
+            .getPublicUrl(`${rest.id}.pdf`).data.publicUrl;
+
+        try {
+            const res = await fetch(pdfUrl, { method: 'HEAD' });
+            container.innerHTML = res.ok
+                ? `<a href="${pdfUrl}?v=${Date.now()}" target="_blank" class="btn-mini btn-parrilla">
+                       <i class="fa-regular fa-file-pdf"></i> VER CARTA COMPLETA
+                   </a>`
+                : '<span style="color:rgba(255,255,255,0.4); font-size:0.9rem;">Carta no disponible por el momento.</span>';
+        } catch {
+            container.innerHTML = '';
+        }
+    }
+
+    cargarPDF();
+    </script>
+</body>
+</html>
