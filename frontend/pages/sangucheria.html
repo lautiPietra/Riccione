@@ -7,8 +7,6 @@
     
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="../js/supabaseClient.js"></script>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="icon" href="../assets/LOGO-RICCIONE-SANDWICHERIA.png">
 
@@ -75,13 +73,18 @@
             <div class="container text-center">
                 <h2 class="elegant-title" style="color: var(--white);">Nuestra <span class="txt-green">Carta</span></h2>
                 <p class="p-main" style="color: var(--white); opacity: 0.9; margin-bottom: 40px;">
-                    Elegí entre nuestros clásicos de jamón y queso o nuestras variedades especiales.
+                    Elegí entre nuestros clásicos de jamón y queso o nuestras variedades especiales. Consultá sabores y precios por WhatsApp.
                 </p>
-                
-                <div class="highlight-box-green" id="btn-pdf-container">
-                    <span style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">
-                        <i class="fa-solid fa-spinner fa-spin"></i> Cargando carta...
-                    </span>
+
+                <div class="wsp-carta wsp-sangucheria">
+                    <a href="https://wa.me/5493513091811?text=Hola!%20Quiero%20consultar%20la%20carta." target="_blank" rel="noopener" class="btn-wsp-carta">
+                        <i class="fa-brands fa-whatsapp"></i>
+                        <span class="btn-wsp-carta-texto">
+                            <small>Consultá la carta por</small>
+                            <strong>WhatsApp</strong>
+                        </span>
+                    </a>
+                    <p class="wsp-carta-numero"><i class="fa-solid fa-phone"></i>351 309-1811</p>
                 </div>
             </div>
         </section>
@@ -107,45 +110,14 @@
                 <div class="socials">
                     <a href="https://www.instagram.com/riccioneok/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
                     <a href="https://www.facebook.com/riccionee" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="https://wa.me/3513091811"><i class="fa-brands fa-whatsapp"></i></a>
+                    <a href="https://wa.me/5493513091811"><i class="fa-brands fa-whatsapp"></i></a>
                 </div>
             </div>
-            <a href="https://wa.me/3513091811" class="btn-wsp">RESERVAR MESA</a>
+            <a href="https://wa.me/5493513091811" class="btn-wsp">RESERVAR MESA</a>
             <p class="copy">© 2026 Riccione. Todos los derechos reservados.</p>
         </div>
     </footer>
 
     <script src="../js/app.js"></script>
-    <script>
-    const RESTAURANT_NOMBRE = 'Sandwicheria';
-
-    async function cargarPDF() {
-        const { data: rest } = await window.supabaseClient
-            .from('restaurantes')
-            .select('id')
-            .eq('nombre', RESTAURANT_NOMBRE)
-            .single();
-
-        const container = document.getElementById('btn-pdf-container');
-        if (!rest) { container.innerHTML = ''; return; }
-
-        const pdfUrl = window.supabaseClient.storage
-            .from('menus')
-            .getPublicUrl(`${rest.id}.pdf`).data.publicUrl;
-
-        try {
-            const res = await fetch(pdfUrl, { method: 'HEAD' });
-            container.innerHTML = res.ok
-                ? `<a href="${pdfUrl}?v=${Date.now()}" target="_blank" class="btn-mini btn-sangucheria-ultra">
-                       <i class="fa-regular fa-file-pdf"></i> VER CARTA COMPLETA
-                   </a>`
-                : '<span style="color:rgba(255,255,255,0.5); font-size:0.9rem;">Carta no disponible por el momento.</span>';
-        } catch {
-            container.innerHTML = '';
-        }
-    }
-
-    cargarPDF();
-    </script>
 </body>
 </html>
